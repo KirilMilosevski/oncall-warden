@@ -1,0 +1,17 @@
+# Applies the sandbox network limits before Docker starts. Ordering alone does not stop Docker
+# if this unit fails; hermes-sandbox-firewall-docker.conf does that.
+[Unit]
+Description=Keep Hermes sandboxes off the server, private networks and the tailnet
+DefaultDependencies=no
+After=local-fs.target
+Before=docker.service network-pre.target
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/hermes-sandbox-firewall up
+ExecStop=/usr/local/sbin/hermes-sandbox-firewall down
+
+[Install]
+WantedBy=multi-user.target

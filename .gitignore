@@ -1,0 +1,21 @@
+# Secrets and keys never belong in this repo.
+.env
+.env.*
+*.pem
+*.key
+id_*
+*.tfstate
+*.tfstate.*
+.DS_Store
+
+# The verify skill's test environment and Hypothesis's example database (requirements-dev.txt).
+.venv/
+.hypothesis/
+__pycache__/
+*.pyc
+
+# Terraform: provider downloads; the lock file is committed.
+.terraform/
+
+# The setup wizard's saved answers (no secrets), removed when it finishes.
+instances/*/setup-draft.json

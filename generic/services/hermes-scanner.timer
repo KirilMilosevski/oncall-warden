@@ -1,0 +1,12 @@
+[Unit]
+Description=Hermes scanner: weekly scan
+
+[Timer]
+# Monday 05:00 UTC; the chief's report job posts the result at 09:30 the same day.
+OnCalendar=Mon *-*-* 05:00:00 UTC
+Persistent=true
+RandomizedDelaySec=10min
+Unit=hermes-scanner-scan.service
+
+[Install]
+WantedBy=timers.target

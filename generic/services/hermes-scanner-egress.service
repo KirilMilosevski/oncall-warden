@@ -1,0 +1,13 @@
+# Closes the scanner user's network at boot. The refresh unit opens it for its own run and closes it again.
+[Unit]
+Description=Hermes scanner network rules (closed)
+After=network-pre.target hermes-sandbox-firewall.service
+Before=network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/hermes-scanner-egress close
+
+[Install]
+WantedBy=multi-user.target

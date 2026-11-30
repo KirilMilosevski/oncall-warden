@@ -1,0 +1,18 @@
+{
+ "tools": {
+  "open_prs": {
+   "max_chars": 13000
+  },
+  "merged_prs": {
+   "max_chars": 13000
+  },
+  "pr_files": {
+   "max_chars": 13000
+  },
+  "pr_activity": {
+   "max_chars": 13000
+  }
+ },
+ "max_calls_per_day": 1000,
+ "max_chars_per_day": 2000000
+}

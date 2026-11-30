@@ -1,0 +1,6 @@
+# Mac-side test tools: the property tests and the MCP tests of the three tool servers. Not installed on the server.
+-r generic/aws-tools/requirements.in
+-r generic/github-tools/requirements.in
+-r generic/vault-tools/requirements.in
+hypothesis==6.170.15
+ruff==0.17.6

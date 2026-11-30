@@ -1,0 +1,57 @@
+# One approved coding job. The gate starts an instance with `systemctl start`, and polkit allows exactly that.
+# Claude Code runs as claude-runner, which holds only its own login and cannot read the gate's files.
+[Unit]
+Description=Hermes coder job %i
+
+[Service]
+Type=oneshot
+User=claude-runner
+Group=claude-runner
+WorkingDirectory=/home/claude-runner
+# Nothing on PATH is writable by claude-runner. Claude Code is root's copy (coder-claude.sh), and it does
+# not update itself, so a job cannot replace the binary that later jobs run.
+Environment=PATH=/usr/local/lib/hermes-coder/bin:/usr/local/bin:/usr/bin:/bin
+Environment=DISABLE_AUTOUPDATER=1
+# Telemetry and error reports go to hosts outside the allow-list below, so they are off.
+Environment=CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+# The login, when root holds one from `claude setup-token` in /etc/credstore/claude-token. It is absent
+# until the owner creates it, and then the job uses the home's own login.
+ImportCredential=claude-token
+# The home is cut back to the login before and after each job, so nothing a job writes reaches the next.
+# The guard runs as root ("+"): it ends any claude-runner process outside the job and closes modes.
+ExecStartPre=+/usr/local/lib/hermes-coder/job_guard.sh
+ExecStartPre=/usr/local/lib/hermes-coder/reset_home.sh
+ExecStart=/usr/local/lib/hermes-coder/run_job.sh %i
+ExecStopPost=+/usr/local/lib/hermes-coder/job_guard.sh
+ExecStopPost=/usr/local/lib/hermes-coder/reset_home.sh
+# A oneshot unit ignores RuntimeMaxSec. Its whole run is the start, so this is the time limit.
+TimeoutStartSec=3600
+MemoryMax=2G
+TasksMax=512
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+# No ProtectKernelTunables or ProtectKernelLogs: both put mounts over files in /proc, and the kernel then refuses
+# the fresh /proc that run-tests' sandbox needs. claude-runner is not root, so /proc/sys stays read-only to it and
+# the kernel log unreadable (/proc/kmsg is root's, dmesg_restrict=1) without them (docs/decisions.md).
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+ReadWritePaths=/home/claude-runner /srv/hermes-coder/outbox
+# Other users' homes, /root and /run/user are empty here. Only this user's own home is mounted back.
+ProtectHome=tmpfs
+BindPaths=/home/claude-runner
+# Only Anthropic's API, so a hijacked job cannot open a connection anywhere else. The bundle the gate
+# pushes is another way out, which the gate's checks and Claude's deny rules cover. The ranges are Anthropic's
+# published inbound addresses (platform.claude.com/docs/en/api/ip-addresses); api.anthropic.com,
+# claude.ai and platform.claude.com, which serves the token refresh, all resolve inside them.
+# 127.0.0.53 is the systemd-resolved stub for DNS; nothing else on loopback is reachable. The stub forwards
+# queries out, so code that could run here could leak data in DNS names. Claude has no shell, and the repo's tests
+# run in run-tests' own network namespace, which has no route to it.
+IPAddressDeny=any
+IPAddressAllow=127.0.0.53/32 160.79.104.0/23 153.61.224.0/22 2607:6bc0::/48
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+# The folder permissions already deny the first two. This is the second lock. The notes vault is readable by
+# any user, and a job pushes what it writes, so the job does not see it at all.
+InaccessiblePaths=/etc/hermes-coder /var/lib/hermes-coder -/srv/hermes-notes

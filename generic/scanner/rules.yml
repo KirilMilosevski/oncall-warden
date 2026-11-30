@@ -1,0 +1,40 @@
+# The scanner's own Semgrep rules: a short list of code patterns that are almost always a mistake. Semgrep runs
+# offline with only these, so a result never depends on a rule registry. Add a rule by adding a block here.
+rules:
+  - id: python-shell-true
+    languages: [python]
+    severity: ERROR
+    message: subprocess call with shell=True runs its argument through a shell
+    pattern: subprocess.$F(..., shell=True, ...)
+  - id: python-eval
+    languages: [python]
+    severity: WARNING
+    message: eval() runs text as code
+    pattern: eval(...)
+  - id: python-exec
+    languages: [python]
+    severity: WARNING
+    message: exec() runs text as code
+    pattern: exec(...)
+  - id: python-pickle-load
+    languages: [python]
+    severity: ERROR
+    message: pickle loads run code from the data they read
+    pattern-either:
+      - pattern: pickle.load(...)
+      - pattern: pickle.loads(...)
+  - id: python-yaml-unsafe-load
+    languages: [python]
+    severity: ERROR
+    message: yaml.load without a safe loader can build arbitrary objects
+    pattern: yaml.load($X)
+  - id: tls-verify-off
+    languages: [python]
+    severity: ERROR
+    message: certificate checking is switched off for this request
+    pattern: requests.$F(..., verify=False, ...)
+  - id: js-eval
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: eval() runs text as code
+    pattern: eval(...)

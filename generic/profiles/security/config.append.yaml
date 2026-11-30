@@ -1,0 +1,57 @@
+# hermes-ops: security profile
+# Appended to a blank security profile's config.yaml by security-setup.sh. Render with only this variable:
+#   envsubst '${CLAUDE_BOTS_DIR}' < config.append.yaml
+# The subscription line goes when the provider is the Anthropic API (security-setup.sh deletes what it encloses).
+# The plugin's settings are not here: `hermes plugins enable` writes a plugins: block of its own, and a second
+# one would hide it. security-setup.sh sets claude_config_dir with `hermes config set` instead.
+cron:
+  model: haiku
+  # subscription:begin
+  model_provider: claude-subscription-directsdk-experimental
+  # subscription:end
+# The bot's only tools come over MCP from the host and only read. Everything that runs commands, reads files,
+# reaches the internet or schedules work is off, so text in an advisory or a file name cannot make the bot act.
+platform_toolsets:
+  cli: [todo, clarify]
+  telegram: [todo, clarify]
+  cron: [todo]
+agent:
+  # Every other toolset, so a platform without a platform_toolsets row (the API server) gets no more than Telegram.
+  # Check with: hermes -p security tools list --platform <p>
+  disabled_toolsets: [terminal, file, code_execution, web, search, browser, delegation, memory,
+    vision, video, image_gen, video_gen, x_search, tts, stt, skills, kanban, context_engine,
+    session_search, connections, cronjob, yuanbao, computer_use, a2a]
+  bot_mode_protocol: false
+  # A chat turn that loops on tools stops after this many calls.
+  max_turns: 8
+terminal:
+  backend: docker
+  docker_network: false
+  container_memory: 512
+  container_persistent: false
+mcp_servers:
+  security:
+    command: /usr/local/lib/hermes-security-tools/venv/bin/python
+    args: ["-I", "/usr/local/lib/hermes-security-tools/security_tools.py"]
+    timeout: 30
+    connect_timeout: 30
+    tools:
+      include: [security_status, security_findings, security_explain]
+      resources: false
+      prompts: false
+  vault:
+    command: /usr/local/lib/hermes-vault-tools/venv/bin/python
+    args: ["-I", "/usr/local/lib/hermes-vault-tools/vault_tools.py"]
+    env:
+      VAULT_TOOLS_DIR: /srv/hermes-notes/vault
+    timeout: 30
+    connect_timeout: 30
+    tools:
+      include: [vault_search]
+      resources: false
+      prompts: false
+# A stranger's message gets silence, not a pairing code (chief has the same setting).
+unauthorized_dm_behavior: ignore
+telegram:
+  require_mention: true
+  exclusive_bot_mentions: true

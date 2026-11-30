@@ -1,0 +1,39 @@
+{
+ "tools": {
+  "list_alarms": {
+   "max_chars": 13000
+  },
+  "alarm_history": {
+   "max_chars": 13000
+  },
+  "ecs_services": {
+   "max_chars": 13000
+  },
+  "asg_activity": {
+   "max_chars": 13000
+  },
+  "log_groups": {
+   "max_chars": 13000
+  },
+  "recent_logs": {
+   "max_chars": 13000
+  },
+  "list_metrics": {
+   "max_chars": 13000
+  },
+  "metric": {
+   "max_chars": 13000
+  },
+  "dashboards": {
+   "max_chars": 13000
+  },
+  "dashboard": {
+   "max_chars": 13000
+  },
+  "budget": {
+   "max_chars": 13000
+  }
+ },
+ "max_calls_per_day": 2000,
+ "max_chars_per_day": 3000000
+}

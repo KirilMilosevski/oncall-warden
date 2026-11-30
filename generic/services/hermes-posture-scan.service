@@ -1,0 +1,49 @@
+# The AWS posture scan: Prowler, run as the posture user with a read-only role's key. This is the only unit where
+# that user has a network (HTTPS), opened for the run by hermes-posture-egress and closed after, whatever the outcome.
+# A failed scan keeps the last good result and says why (posture_run.py); the unit shows as failed too.
+[Unit]
+Description=Hermes posture scan: Prowler against the AWS account (read-only)
+After=network-online.target hermes-posture-egress.service
+Wants=network-online.target
+Requires=hermes-posture-egress.service
+
+[Service]
+Type=oneshot
+User=posture
+Group=posture
+EnvironmentFile=/etc/hermes-posture/posture.env
+UMask=0027
+ExecStartPre=+/usr/local/sbin/hermes-posture-egress open
+ExecStart=/usr/local/lib/hermes-posture/venv/bin/python -I /usr/local/lib/hermes-posture/posture_run.py --state /var/lib/hermes-posture
+ExecStopPost=-/usr/local/lib/hermes-posture/venv/bin/python -I /usr/local/lib/hermes-posture/posture_run.py --state /var/lib/hermes-posture --record-failure
+ExecStopPost=+/usr/local/sbin/hermes-posture-egress close
+TimeoutStartSec=45min
+# Sized for the 3.8 GB server (2.6 GB free, 2 GB swap) that also runs the gateway: the scan is throttled at 1.2 GB, killed
+# at 1.6 GB, never swaps, and is the first thing the kernel's OOM killer picks. A killed run is recorded as failed.
+MemoryHigh=1200M
+MemoryMax=1600M
+MemorySwapMax=0
+OOMScoreAdjust=1000
+OOMPolicy=stop
+CPUWeight=10
+CPUQuota=100%
+IOWeight=10
+Nice=19
+IOSchedulingClass=idle
+TasksMax=512
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallFilter=@system-service
+ReadWritePaths=/var/lib/hermes-posture/work /var/lib/hermes-posture/results

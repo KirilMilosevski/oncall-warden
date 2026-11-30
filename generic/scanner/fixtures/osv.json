@@ -1,0 +1,1985 @@
+{
+ "results": [
+  {
+   "source": {
+    "path": "/scan/tree/requirements.txt",
+    "type": "lockfile"
+   },
+   "packages": [
+    {
+     "package": {
+      "name": "requests",
+      "version": "2.19.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/requests@2.19.0"
+     },
+     "groups": [
+      {
+       "ids": [
+        "PYSEC-2018-28",
+        "GHSA-x84v-xcm2-53pg"
+       ],
+       "aliases": [
+        "CVE-2018-18074",
+        "GHSA-x84v-xcm2-53pg",
+        "PYSEC-2018-28"
+       ],
+       "max_severity": "7.5"
+      },
+      {
+       "ids": [
+        "PYSEC-2023-74",
+        "GHSA-j8r2-6x86-q33q"
+       ],
+       "aliases": [
+        "CVE-2023-32681",
+        "GHSA-j8r2-6x86-q33q",
+        "PYSEC-2023-74"
+       ],
+       "max_severity": "6.1"
+      },
+      {
+       "ids": [
+        "PYSEC-2026-1872",
+        "GHSA-9hjg-9r4m-mvj7"
+       ],
+       "aliases": [
+        "CVE-2024-47081",
+        "GHSA-9hjg-9r4m-mvj7",
+        "PYSEC-2026-1872"
+       ],
+       "max_severity": "5.3"
+      },
+      {
+       "ids": [
+        "PYSEC-2026-1873",
+        "GHSA-9wx4-h78v-vm56"
+       ],
+       "aliases": [
+        "CVE-2024-35195",
+        "GHSA-9wx4-h78v-vm56",
+        "PYSEC-2026-1873"
+       ],
+       "max_severity": "5.6"
+      },
+      {
+       "ids": [
+        "PYSEC-2026-2275",
+        "GHSA-gc5v-m9x4-r6x2"
+       ],
+       "aliases": [
+        "CVE-2026-25645",
+        "GHSA-gc5v-m9x4-r6x2",
+        "PYSEC-2026-2275"
+       ],
+       "max_severity": "5.5"
+      }
+     ],
+     "vulnerabilities": [
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "requests",
+          "purl": "pkg:pypi/requests"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "c45d7c49ea75133e52ab22a8e9e13173938e36ff"
+            }
+           ],
+           "repo": "https://github.com/requests/requests",
+           "type": "GIT"
+          },
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "2.20.0"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2018-18074",
+        "GHSA-x84v-xcm2-53pg"
+       ],
+       "details": "The Requests package before 2.20.0 for Python sends an HTTP Authorization header to an http URI upon receiving a same-hostname https-to-http redirect, which makes it easier for remote attackers to dis",
+       "id": "PYSEC-2018-28",
+       "modified": "2023-11-08T04:00:04.815794Z",
+       "published": "2018-10-09T17:29:00Z",
+       "schema_version": "1.7.3"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "requests",
+          "purl": "pkg:pypi/requests"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5"
+            }
+           ],
+           "repo": "https://github.com/psf/requests",
+           "type": "GIT"
+          },
+          {
+           "events": [
+            {
+             "introduced": "2.3.0"
+            },
+            {
+             "fixed": "2.31.0"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2023-32681",
+        "GHSA-j8r2-6x86-q33q"
+       ],
+       "details": "Requests is a HTTP library. Since Requests 2.3.0, Requests has been leaking Proxy-Authorization headers to destination servers when redirected to an HTTPS endpoint. This is a product of how we use `re",
+       "id": "PYSEC-2023-74",
+       "modified": "2023-11-08T04:12:35.436175Z",
+       "published": "2023-05-26T18:15:00Z",
+       "schema_version": "1.7.3"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "requests",
+          "purl": "pkg:pypi/requests"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "2.32.4"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2024-47081",
+        "GHSA-9hjg-9r4m-mvj7"
+       ],
+       "details": "### Impact\n\nDue to a URL parsing issue, Requests releases prior to 2.32.4 may leak .netrc credentials to third parties for specific maliciously-crafted URLs.\n\n### Workarounds\nFor older versions of Req",
+       "id": "PYSEC-2026-1872",
+       "modified": "2026-07-07T17:47:00.332079836Z",
+       "published": "2026-07-07T16:02:54.151964Z",
+       "schema_version": "1.7.5",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+         "type": "CVSS_V3"
+        }
+       ],
+       "summary": "Requests vulnerable to .netrc credentials leak via malicious URLs"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "requests",
+          "purl": "pkg:pypi/requests"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "2.32.0"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2024-35195",
+        "GHSA-9wx4-h78v-vm56"
+       ],
+       "details": "When using a `requests.Session`, if the first request to a given origin is made with `verify=False`, TLS certificate verification may remain disabled for all subsequent requests to that origin, even i",
+       "id": "PYSEC-2026-1873",
+       "modified": "2026-07-07T17:46:36.762141019Z",
+       "published": "2026-07-07T11:45:42.890131Z",
+       "schema_version": "1.7.5",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:N",
+         "type": "CVSS_V3"
+        }
+       ],
+       "summary": "Requests `Session` object does not verify requests after making first request with verify=False"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "requests",
+          "purl": "pkg:pypi/requests"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "2.33.0"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2026-25645",
+        "GHSA-gc5v-m9x4-r6x2"
+       ],
+       "details": "Requests is a HTTP library. Prior to version 2.33.0, the `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system te",
+       "id": "PYSEC-2026-2275",
+       "modified": "2026-07-13T07:15:43.964902190Z",
+       "published": "2026-03-25T17:16:52.970Z",
+       "schema_version": "1.7.5",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+         "type": "CVSS_V3"
+        }
+       ]
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "requests",
+          "purl": "pkg:pypi/requests"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "2.32.4"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2024-47081",
+        "PYSEC-2026-1872"
+       ],
+       "database_specific": {
+        "cwe_ids": [
+         "CWE-522"
+        ],
+        "github_reviewed": true,
+        "github_reviewed_at": "2025-06-09T19:06:08Z",
+        "nvd_published_at": "2025-06-09T18:15:24Z",
+        "severity": "MODERATE"
+       },
+       "details": "### Impact\n\nDue to a URL parsing issue, Requests releases prior to 2.32.4 may leak .netrc credentials to third parties for specific maliciously-crafted URLs.\n\n### Workarounds\nFor older versions of Req",
+       "id": "GHSA-9hjg-9r4m-mvj7",
+       "modified": "2026-10-19T20:00:04.716114530Z",
+       "published": "2025-06-09T19:06:08Z",
+       "schema_version": "1.9.0",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+         "type": "CVSS_V3"
+        }
+       ],
+       "summary": "Requests vulnerable to .netrc credentials leak via malicious URLs"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "requests",
+          "purl": "pkg:pypi/requests"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "2.32.0"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2024-35195",
+        "PYSEC-2026-1873"
+       ],
+       "database_specific": {
+        "cwe_ids": [
+         "CWE-670"
+        ],
+        "github_reviewed": true,
+        "github_reviewed_at": "2024-05-20T20:15:00Z",
+        "nvd_published_at": "2024-05-20T21:15:09Z",
+        "severity": "MODERATE"
+       },
+       "details": "When using a `requests.Session`, if the first request to a given origin is made with `verify=False`, TLS certificate verification may remain disabled for all subsequent requests to that origin, even i",
+       "id": "GHSA-9wx4-h78v-vm56",
+       "modified": "2026-09-10T03:50:13.740879755Z",
+       "published": "2024-05-20T20:15:00Z",
+       "schema_version": "1.9.0",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:N",
+         "type": "CVSS_V3"
+        }
+       ],
+       "summary": "Requests `Session` object does not verify requests after making first request with verify=False"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "requests",
+          "purl": "pkg:pypi/requests"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "2.33.0"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2026-25645",
+        "PYSEC-2026-2275"
+       ],
+       "database_specific": {
+        "cwe_ids": [
+         "CWE-377"
+        ],
+        "github_reviewed": true,
+        "github_reviewed_at": "2026-03-25T16:56:28Z",
+        "nvd_published_at": "2026-03-25T17:16:52Z",
+        "severity": "MODERATE"
+       },
+       "details": "### Impact\nThe `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system temporary directory. If the target file alre",
+       "id": "GHSA-gc5v-m9x4-r6x2",
+       "modified": "2026-09-10T03:50:39.207922076Z",
+       "published": "2026-03-25T16:56:28Z",
+       "schema_version": "1.9.0",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N",
+         "type": "CVSS_V3"
+        }
+       ],
+       "summary": "Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "requests",
+          "purl": "pkg:pypi/requests"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "2.3.0"
+            },
+            {
+             "fixed": "2.31.0"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2023-32681",
+        "PYSEC-2023-74"
+       ],
+       "database_specific": {
+        "cwe_ids": [
+         "CWE-200"
+        ],
+        "github_reviewed": true,
+        "github_reviewed_at": "2023-05-22T20:36:32Z",
+        "nvd_published_at": "2023-05-26T18:15:14Z",
+        "severity": "MODERATE"
+       },
+       "details": "### Impact\n\nSince Requests v2.3.0, Requests has been vulnerable to potentially leaking `Proxy-Authorization` headers to destination servers, specifically during redirects to an HTTPS origin. This is a",
+       "id": "GHSA-j8r2-6x86-q33q",
+       "modified": "2026-09-10T03:50:01.756149727Z",
+       "published": "2023-05-22T20:36:32Z",
+       "schema_version": "1.9.0",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:N/A:N",
+         "type": "CVSS_V3"
+        }
+       ],
+       "summary": "Unintended leak of Proxy-Authorization header in requests"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "requests",
+          "purl": "pkg:pypi/requests"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "2.20.0"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2018-18074",
+        "PYSEC-2018-28"
+       ],
+       "database_specific": {
+        "cwe_ids": [
+         "CWE-522"
+        ],
+        "github_reviewed": true,
+        "github_reviewed_at": "2020-06-16T22:02:40Z",
+        "nvd_published_at": "2018-10-09T17:29:00Z",
+        "severity": "HIGH"
+       },
+       "details": "The Requests package through 2.19.1 before 2018-09-14 for Python sends an HTTP Authorization header to an http URI upon receiving a same-hostname https-to-http redirect, which makes it easier for remo",
+       "id": "GHSA-x84v-xcm2-53pg",
+       "modified": "2024-10-21T21:42:55.896669Z",
+       "published": "2018-10-29T19:06:46Z",
+       "schema_version": "1.9.0",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+         "type": "CVSS_V3"
+        }
+       ],
+       "summary": "Insufficiently Protected Credentials in Requests"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "source": {
+    "path": "/scan/tree/requirements.txt",
+    "type": "unknown"
+   },
+   "packages": [
+    {
+     "package": {
+      "name": "certifi",
+      "version": "2026.7.22",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/certifi@2026.7.22"
+     },
+     "groups": [
+      {
+       "ids": [
+        "PYSEC-2026-4320",
+        "GHSA-6q48-6c7w-9gw2"
+       ],
+       "aliases": [
+        "GHSA-6q48-6c7w-9gw2",
+        "PYSEC-2026-4320"
+       ],
+       "max_severity": "9.1"
+      }
+     ],
+     "vulnerabilities": [
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "certifi",
+          "purl": "pkg:pypi/certifi"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "2019.03.09"
+            },
+            {
+             "fixed": "2026.10.18"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "GHSA-6q48-6c7w-9gw2"
+       ],
+       "details": "Certifi versions before 2026.10.18 include the `emSign ECC Root CA - G3` root certificate in their bundled CA store. Eight eMudhra intermediate CA certificates that chain to this root have compromised",
+       "id": "PYSEC-2026-4320",
+       "modified": "2026-10-30T14:00:02.590922333Z",
+       "published": "2026-10-20T21:41:50.722083Z",
+       "schema_version": "1.9.2",
+       "severity": [
+        {
+         "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+         "type": "CVSS_V4"
+        }
+       ],
+       "summary": "certifi bundles emSign root CAs with compromised intermediate CA keys"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "certifi",
+          "purl": "pkg:pypi/certifi"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "2019.03.09"
+            },
+            {
+             "fixed": "2026.10.18"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "PYSEC-2026-4320"
+       ],
+       "database_specific": {
+        "cwe_ids": [
+         "CWE-295"
+        ],
+        "github_reviewed": true,
+        "github_reviewed_at": "2026-10-20T19:35:05Z",
+        "nvd_published_at": null,
+        "severity": "CRITICAL"
+       },
+       "details": "Certifi versions before 2026.10.18 include the `emSign ECC Root CA - G3` root certificate in their bundled CA store. Eight eMudhra intermediate CA certificates that chain to this root have compromised",
+       "id": "GHSA-6q48-6c7w-9gw2",
+       "modified": "2026-10-26T16:15:35.371128995Z",
+       "published": "2026-10-20T19:35:05Z",
+       "schema_version": "1.9.0",
+       "severity": [
+        {
+         "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+         "type": "CVSS_V4"
+        }
+       ],
+       "summary": "certifi bundles emSign root CAs with compromised intermediate CA keys"
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "idna",
+      "version": "2.7.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/idna@2.7.0"
+     },
+     "groups": [
+      {
+       "ids": [
+        "PYSEC-2026-215",
+        "GHSA-65pc-fj4g-8rjx"
+       ],
+       "aliases": [
+        "CVE-2026-45409",
+        "GHSA-65pc-fj4g-8rjx",
+        "PYSEC-2026-215"
+       ],
+       "max_severity": "6.9"
+      },
+      {
+       "ids": [
+        "GHSA-jjg7-2v4v-x38h"
+       ],
+       "aliases": [
+        "CVE-2024-3651",
+        "GHSA-jjg7-2v4v-x38h",
+        "PYSEC-2024-60"
+       ],
+       "max_severity": "6.9"
+      }
+     ],
+     "vulnerabilities": [
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "idna",
+          "purl": "pkg:pypi/idna"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "3.15"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2026-45409",
+        "GHSA-65pc-fj4g-8rjx"
+       ],
+       "details": "Internationalized Domain Names in Applications (IDNA) for Python provides support for Internationalized Domain Names in Applications (IDNA) and Unicode IDNA Compatibility Processing. In versions prior",
+       "id": "PYSEC-2026-215",
+       "modified": "2026-06-16T16:15:04.639265054Z",
+       "published": "2026-06-05T23:16:43.343Z",
+       "schema_version": "1.7.5",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+         "type": "CVSS_V3"
+        }
+       ]
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "idna",
+          "purl": "pkg:pypi/idna"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "3.15"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2026-45409",
+        "PYSEC-2026-215"
+       ],
+       "database_specific": {
+        "cwe_ids": [
+         "CWE-1333"
+        ],
+        "github_reviewed": true,
+        "github_reviewed_at": "2026-05-19T14:34:32Z",
+        "nvd_published_at": "2026-06-05T23:16:43Z",
+        "severity": "MODERATE"
+       },
+       "details": "This is the same issue as CVE-2024-3651, however the original remediation in 2024 was not a complete fix. Payloads such as `\"\\u0660\" * N` or `\"\\u30fb\" * N + \"\\u6f22\"` utilize the `valid_contexto` func",
+       "id": "GHSA-65pc-fj4g-8rjx",
+       "modified": "2026-09-10T03:50:45.700124422Z",
+       "published": "2026-05-19T14:34:32Z",
+       "schema_version": "1.9.0",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+         "type": "CVSS_V3"
+        },
+        {
+         "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+         "type": "CVSS_V4"
+        }
+       ],
+       "summary": "Internationalized Domain Names in Applications (IDNA): Specially crafted inputs to idna.encode() can bypass CVE-2024-365"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "idna",
+          "purl": "pkg:pypi/idna"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "3.7"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2024-3651",
+        "PYSEC-2024-60"
+       ],
+       "database_specific": {
+        "cwe_ids": [
+         "CWE-1333",
+         "CWE-400"
+        ],
+        "github_reviewed": true,
+        "github_reviewed_at": "2024-04-11T21:32:40Z",
+        "nvd_published_at": "2024-07-07T18:15:09Z",
+        "severity": "MODERATE"
+       },
+       "details": "### Impact\nA specially crafted argument to the `idna.encode()` function could consume significant resources. This may lead to a denial-of-service.\n\n### Patches\nThe function has been refined to reject ",
+       "id": "GHSA-jjg7-2v4v-x38h",
+       "modified": "2026-09-10T03:50:12.774088619Z",
+       "published": "2024-04-11T21:32:40Z",
+       "schema_version": "1.9.0",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+         "type": "CVSS_V3"
+        },
+        {
+         "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+         "type": "CVSS_V4"
+        }
+       ],
+       "summary": "Internationalized Domain Names in Applications (IDNA) vulnerable to denial of service from specially crafted inputs to i"
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "urllib3",
+      "version": "1.23.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3@1.23.0"
+     },
+     "groups": [
+      {
+       "ids": [
+        "PYSEC-2019-132",
+        "GHSA-r64q-w8jr-g9qp"
+       ],
+       "aliases": [
+        "CVE-2019-11236",
+        "GHSA-r64q-w8jr-g9qp",
+        "PYSEC-2019-132"
+       ],
+       "max_severity": "6.1"
+      },
+      {
+       "ids": [
+        "PYSEC-2019-133",
+        "GHSA-mh33-7rrq-662w"
+       ],
+       "aliases": [
+        "CVE-2019-11324",
+        "GHSA-mh33-7rrq-662w",
+        "PYSEC-2019-133"
+       ],
+       "max_severity": "8.7"
+      },
+      {
+       "ids": [
+        "PYSEC-2026-141",
+        "GHSA-qccp-gfcp-xxvc"
+       ],
+       "aliases": [
+        "CVE-2026-44431",
+        "GHSA-qccp-gfcp-xxvc",
+        "PYSEC-2026-141"
+       ],
+       "max_severity": "8.2"
+      },
+      {
+       "ids": [
+        "PYSEC-2026-1994",
+        "GHSA-2xpw-w6gg-jr37"
+       ],
+       "aliases": [
+        "CVE-2025-66471",
+        "GHSA-2xpw-w6gg-jr37",
+        "PYSEC-2026-1994"
+       ],
+       "max_severity": "8.9"
+      },
+      {
+       "ids": [
+        "PYSEC-2026-1995",
+        "GHSA-34jh-p97f-mpxf"
+       ],
+       "aliases": [
+        "CVE-2024-37891",
+        "GHSA-34jh-p97f-mpxf",
+        "PYSEC-2026-1995"
+       ],
+       "max_severity": "4.4"
+      },
+      {
+       "ids": [
+        "PYSEC-2026-1996",
+        "GHSA-38jv-5279-wg99"
+       ],
+       "aliases": [
+        "CVE-2026-21441",
+        "GHSA-38jv-5279-wg99",
+        "PYSEC-2026-1996"
+       ],
+       "max_severity": "8.9"
+      },
+      {
+       "ids": [
+        "PYSEC-2026-1999",
+        "GHSA-pq67-6m6q-mj2v"
+       ],
+       "aliases": [
+        "CVE-2025-50181",
+        "GHSA-pq67-6m6q-mj2v",
+        "PYSEC-2026-1999"
+       ],
+       "max_severity": "5.3"
+      },
+      {
+       "ids": [
+        "PYSEC-2026-4177",
+        "GHSA-vxq7-64xx-v4gw"
+       ],
+       "aliases": [
+        "CVE-2026-97689",
+        "GHSA-vxq7-64xx-v4gw",
+        "PYSEC-2026-4177"
+       ],
+       "max_severity": "8.9"
+      },
+      {
+       "ids": [
+        "GHSA-g4mx-q9vg-27p4"
+       ],
+       "aliases": [
+        "CVE-2023-45803",
+        "GHSA-g4mx-q9vg-27p4",
+        "PYSEC-2023-212"
+       ],
+       "max_severity": "5.7"
+      },
+      {
+       "ids": [
+        "GHSA-gwvm-45gx-3cf8"
+       ],
+       "aliases": [
+        "CVE-2018-25091",
+        "GHSA-gwvm-45gx-3cf8",
+        "PYSEC-2023-207"
+       ],
+       "max_severity": "6.1"
+      },
+      {
+       "ids": [
+        "GHSA-v845-jxx5-vc9f"
+       ],
+       "aliases": [
+        "CVE-2023-43804",
+        "GHSA-v845-jxx5-vc9f",
+        "PYSEC-2023-192"
+       ],
+       "max_severity": "7.4"
+      },
+      {
+       "ids": [
+        "GHSA-wqvq-5m8c-6g24"
+       ],
+       "aliases": [
+        "CVE-2020-26137",
+        "GHSA-wqvq-5m8c-6g24",
+        "PYSEC-2020-148"
+       ],
+       "max_severity": "6.9"
+      }
+     ],
+     "vulnerabilities": [
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "1.24.3"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2019-11236",
+        "GHSA-r64q-w8jr-g9qp"
+       ],
+       "details": "In the urllib3 library through 1.24.1 for Python, CRLF injection is possible if the attacker controls the request parameter.",
+       "id": "PYSEC-2019-132",
+       "modified": "2023-11-08T04:01:00.047784Z",
+       "published": "2019-04-15T15:29:00Z",
+       "schema_version": "1.7.3"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "1.24.2"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2019-11324",
+        "GHSA-mh33-7rrq-662w"
+       ],
+       "details": "The urllib3 library before 1.24.2 for Python mishandles certain cases where the desired set of CA certificates is different from the OS store of CA certificates, which results in SSL connections succe",
+       "id": "PYSEC-2019-133",
+       "modified": "2023-11-08T04:01:00.967964Z",
+       "published": "2019-04-18T21:29:00Z",
+       "schema_version": "1.7.3"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "1.23"
+            },
+            {
+             "fixed": "2.7.0"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2026-44431",
+        "GHSA-qccp-gfcp-xxvc"
+       ],
+       "details": "urllib3 is an HTTP client library for Python. From 1.23 to before 2.7.0, cross-origin redirects followed from the low-level API via ProxyManager.connection_from_url().urlopen(..., assert_same_host=Fal",
+       "id": "PYSEC-2026-141",
+       "modified": "2026-05-20T09:19:20.983812Z",
+       "published": "2026-05-13T16:16:57.150Z",
+       "schema_version": "1.7.5",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+         "type": "CVSS_V3"
+        }
+       ]
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "1.0"
+            },
+            {
+             "fixed": "2.6.0"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2025-66471",
+        "GHSA-2xpw-w6gg-jr37"
+       ],
+       "details": "### Impact\n\nurllib3's [streaming API](https://urllib3.readthedocs.io/en/2.5.0/advanced-usage.html#streaming-and-i-o) is designed for the efficient handling of large HTTP responses by reading the conte",
+       "id": "PYSEC-2026-1994",
+       "modified": "2026-07-07T17:48:15.379954669Z",
+       "published": "2026-07-07T16:03:12.332335Z",
+       "schema_version": "1.7.5",
+       "severity": [
+        {
+         "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H",
+         "type": "CVSS_V4"
+        }
+       ],
+       "summary": "urllib3 streaming API improperly handles highly compressed data"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "1.26.19"
+            },
+            {
+             "introduced": "2.0.0"
+            },
+            {
+             "fixed": "2.2.2"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2024-37891",
+        "GHSA-34jh-p97f-mpxf"
+       ],
+       "details": "When using urllib3's proxy support with `ProxyManager`, the `Proxy-Authorization` header is only sent to the configured proxy, as expected.\n\nHowever, when sending HTTP requests *without* using urllib3",
+       "id": "PYSEC-2026-1995",
+       "modified": "2026-07-07T17:48:15.400192088Z",
+       "published": "2026-07-07T14:34:34.848392Z",
+       "schema_version": "1.7.5",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+         "type": "CVSS_V3"
+        }
+       ],
+       "summary": "urllib3's Proxy-Authorization request header isn't stripped during cross-origin redirects"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "1.22"
+            },
+            {
+             "fixed": "2.6.3"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2026-21441",
+        "GHSA-38jv-5279-wg99"
+       ],
+       "details": "### Impact\n\nurllib3's [streaming API](https://urllib3.readthedocs.io/en/2.6.2/advanced-usage.html#streaming-and-i-o) is designed for the efficient handling of large HTTP responses by reading the conte",
+       "id": "PYSEC-2026-1996",
+       "modified": "2026-07-07T17:48:15.382053236Z",
+       "published": "2026-07-07T16:03:16.841533Z",
+       "schema_version": "1.7.5",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+         "type": "CVSS_V3"
+        },
+        {
+         "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H",
+         "type": "CVSS_V4"
+        }
+       ],
+       "summary": "Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "2.5.0"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2025-50181",
+        "GHSA-pq67-6m6q-mj2v"
+       ],
+       "details": "urllib3 handles redirects and retries using the same mechanism, which is controlled by the `Retry` object. The most common way to disable redirects is at the request level, as follows:\n\n```python\nresp",
+       "id": "PYSEC-2026-1999",
+       "modified": "2026-07-07T17:47:54.161376347Z",
+       "published": "2026-07-07T16:02:55.519678Z",
+       "schema_version": "1.7.5",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+         "type": "CVSS_V3"
+        }
+       ],
+       "summary": "urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "1.10.3"
+            },
+            {
+             "fixed": "2.8.0"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2026-97689",
+        "GHSA-vxq7-64xx-v4gw"
+       ],
+       "details": "## Impact\n\nurllib3's [streaming API](https://urllib3.readthedocs.io/en/2.7.0/advanced-usage.html#streaming-and-i-o) is designed for efficiently handling large HTTP responses by reading the content in ",
+       "id": "PYSEC-2026-4177",
+       "modified": "2026-10-01T17:45:18.336090182Z",
+       "published": "2026-10-01T16:38:41.098900Z",
+       "schema_version": "1.9.0",
+       "severity": [
+        {
+         "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H",
+         "type": "CVSS_V4"
+        }
+       ],
+       "summary": "urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "1.0"
+            },
+            {
+             "fixed": "2.6.0"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2025-66471",
+        "PYSEC-2026-1994"
+       ],
+       "database_specific": {
+        "cwe_ids": [
+         "CWE-409"
+        ],
+        "github_reviewed": true,
+        "github_reviewed_at": "2025-12-05T18:15:54Z",
+        "nvd_published_at": "2025-12-05T17:16:04Z",
+        "severity": "HIGH"
+       },
+       "details": "### Impact\n\nurllib3's [streaming API](https://urllib3.readthedocs.io/en/2.5.0/advanced-usage.html#streaming-and-i-o) is designed for the efficient handling of large HTTP responses by reading the conte",
+       "id": "GHSA-2xpw-w6gg-jr37",
+       "modified": "2026-09-25T17:15:05.968189421Z",
+       "published": "2025-12-05T18:15:54Z",
+       "schema_version": "1.9.0",
+       "severity": [
+        {
+         "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H",
+         "type": "CVSS_V4"
+        }
+       ],
+       "summary": "urllib3 streaming API improperly handles highly compressed data"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "1.26.19"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        },
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "2.0.0"
+            },
+            {
+             "fixed": "2.2.2"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2024-37891",
+        "PYSEC-2026-1995"
+       ],
+       "database_specific": {
+        "cwe_ids": [
+         "CWE-669"
+        ],
+        "github_reviewed": true,
+        "github_reviewed_at": "2024-06-17T21:37:20Z",
+        "nvd_published_at": "2024-06-17T20:15:13Z",
+        "severity": "MODERATE"
+       },
+       "details": "When using urllib3's proxy support with `ProxyManager`, the `Proxy-Authorization` header is only sent to the configured proxy, as expected.\n\nHowever, when sending HTTP requests *without* using urllib3",
+       "id": "GHSA-34jh-p97f-mpxf",
+       "modified": "2026-09-10T03:50:14.811193644Z",
+       "published": "2024-06-17T21:37:20Z",
+       "schema_version": "1.9.0",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+         "type": "CVSS_V3"
+        }
+       ],
+       "summary": "urllib3's Proxy-Authorization request header isn't stripped during cross-origin redirects"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "1.22"
+            },
+            {
+             "fixed": "2.6.3"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2026-21441",
+        "PYSEC-2026-1996"
+       ],
+       "database_specific": {
+        "cwe_ids": [
+         "CWE-409"
+        ],
+        "github_reviewed": true,
+        "github_reviewed_at": "2026-01-07T19:18:14Z",
+        "nvd_published_at": "2026-01-07T22:15:44Z",
+        "severity": "HIGH"
+       },
+       "details": "### Impact\n\nurllib3's [streaming API](https://urllib3.readthedocs.io/en/2.6.2/advanced-usage.html#streaming-and-i-o) is designed for the efficient handling of large HTTP responses by reading the conte",
+       "id": "GHSA-38jv-5279-wg99",
+       "modified": "2026-09-10T03:50:32.562010895Z",
+       "published": "2026-01-07T19:18:14Z",
+       "schema_version": "1.9.0",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+         "type": "CVSS_V3"
+        },
+        {
+         "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H",
+         "type": "CVSS_V4"
+        }
+       ],
+       "summary": "Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "2.0.0"
+            },
+            {
+             "fixed": "2.0.7"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        },
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "1.26.18"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2023-45803",
+        "PYSEC-2023-212"
+       ],
+       "database_specific": {
+        "cwe_ids": [
+         "CWE-200"
+        ],
+        "github_reviewed": true,
+        "github_reviewed_at": "2023-10-17T20:15:25Z",
+        "nvd_published_at": "2023-10-17T20:15:10Z",
+        "severity": "MODERATE"
+       },
+       "details": "urllib3 previously wouldn't remove the HTTP request body when an HTTP redirect response using status 303 \"See Other\" after the request had its method changed from one that could accept a request body ",
+       "id": "GHSA-g4mx-q9vg-27p4",
+       "modified": "2026-09-10T03:50:03.706889410Z",
+       "published": "2023-10-17T20:15:25Z",
+       "schema_version": "1.9.0",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+         "type": "CVSS_V3"
+        },
+        {
+         "score": "CVSS:4.0/AV:A/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+         "type": "CVSS_V4"
+        }
+       ],
+       "summary": "urllib3's request body not stripped after redirect from 303 status changes request method to GET"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "1.24.2"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2018-25091",
+        "PYSEC-2023-207"
+       ],
+       "database_specific": {
+        "cwe_ids": [
+         "CWE-200",
+         "CWE-601"
+        ],
+        "github_reviewed": true,
+        "github_reviewed_at": "2023-10-17T14:21:39Z",
+        "nvd_published_at": "2023-10-15T19:15:09Z",
+        "severity": "MODERATE"
+       },
+       "details": "urllib3 before 1.24.2 does not remove the authorization HTTP header when following a cross-origin redirect (i.e., a redirect that differs in host, port, or scheme). This can allow for credentials in t",
+       "id": "GHSA-gwvm-45gx-3cf8",
+       "modified": "2024-11-18T23:24:00.169548Z",
+       "published": "2023-10-15T21:30:26Z",
+       "schema_version": "1.9.0",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+         "type": "CVSS_V3"
+        },
+        {
+         "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N",
+         "type": "CVSS_V4"
+        }
+       ],
+       "summary": "Authorization Header forwarded on redirect"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "1.24.2"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2019-11324",
+        "PYSEC-2019-133"
+       ],
+       "database_specific": {
+        "cwe_ids": [
+         "CWE-295"
+        ],
+        "github_reviewed": true,
+        "github_reviewed_at": "2019-04-19T16:54:21Z",
+        "nvd_published_at": "2019-04-18T21:29:00Z",
+        "severity": "HIGH"
+       },
+       "details": "The urllib3 library before 1.24.2 for Python mishandles certain cases where the desired set of CA certificates is different from the OS store of CA certificates, which results in SSL connections succe",
+       "id": "GHSA-mh33-7rrq-662w",
+       "modified": "2024-11-18T22:25:21.266722Z",
+       "published": "2019-04-19T16:55:10Z",
+       "schema_version": "1.9.0",
+       "severity": [
+        {
+         "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+         "type": "CVSS_V3"
+        },
+        {
+         "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+         "type": "CVSS_V4"
+        }
+       ],
+       "summary": "Improper Certificate Validation in urllib3"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "2.5.0"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2025-50181",
+        "PYSEC-2026-1999"
+       ],
+       "database_specific": {
+        "cwe_ids": [
+         "CWE-601"
+        ],
+        "github_reviewed": true,
+        "github_reviewed_at": "2025-06-18T17:50:00Z",
+        "nvd_published_at": "2025-06-19T01:15:24Z",
+        "severity": "MODERATE"
+       },
+       "details": "urllib3 handles redirects and retries using the same mechanism, which is controlled by the `Retry` object. The most common way to disable redirects is at the request level, as follows:\n\n```python\nresp",
+       "id": "GHSA-pq67-6m6q-mj2v",
+       "modified": "2026-09-10T03:50:25.299291456Z",
+       "published": "2025-06-18T17:50:00Z",
+       "schema_version": "1.9.0",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+         "type": "CVSS_V3"
+        }
+       ],
+       "summary": "urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "1.23"
+            },
+            {
+             "fixed": "2.7.0"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2026-44431",
+        "PYSEC-2026-141"
+       ],
+       "database_specific": {
+        "cwe_ids": [
+         "CWE-200"
+        ],
+        "github_reviewed": true,
+        "github_reviewed_at": "2026-05-11T14:51:20Z",
+        "nvd_published_at": "2026-05-13T16:16:57Z",
+        "severity": "HIGH"
+       },
+       "details": "### Impact\n\nWhen following cross-origin redirects for requests made using urllib3\u2019s high-level APIs, such as `urllib3.request()`, `PoolManager.request()`, and `ProxyManager.request()`, sensitive heade",
+       "id": "GHSA-qccp-gfcp-xxvc",
+       "modified": "2026-09-10T03:50:47.272765640Z",
+       "published": "2026-05-11T14:51:20Z",
+       "schema_version": "1.9.0",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+         "type": "CVSS_V3"
+        },
+        {
+         "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+         "type": "CVSS_V4"
+        }
+       ],
+       "summary": "urllib3: Sensitive headers forwarded across origins in proxied low-level redirects"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "1.24.3"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2019-11236",
+        "PYSEC-2019-132"
+       ],
+       "database_specific": {
+        "cwe_ids": [
+         "CWE-93"
+        ],
+        "github_reviewed": true,
+        "github_reviewed_at": "2022-06-28T15:02:18Z",
+        "nvd_published_at": "2019-04-15T15:29:00Z",
+        "severity": "MODERATE"
+       },
+       "details": "In the urllib3 library through 1.24.2 for Python, CRLF injection is possible if the attacker controls the request parameter.",
+       "id": "GHSA-r64q-w8jr-g9qp",
+       "modified": "2024-11-18T23:01:35.378516Z",
+       "published": "2022-05-13T01:09:23Z",
+       "schema_version": "1.9.0",
+       "severity": [
+        {
+         "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+         "type": "CVSS_V3"
+        },
+        {
+         "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N",
+         "type": "CVSS_V4"
+        }
+       ],
+       "summary": "Improper Neutralization of CRLF Sequences in urllib3 library for Python"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "2.0.0"
+            },
+            {
+             "fixed": "2.0.6"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        },
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "1.26.17"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2023-43804",
+        "PYSEC-2023-192"
+       ],
+       "database_specific": {
+        "cwe_ids": [
+         "CWE-200"
+        ],
+        "github_reviewed": true,
+        "github_reviewed_at": "2023-10-02T23:27:05Z",
+        "nvd_published_at": "2023-10-04T17:15:10Z",
+        "severity": "HIGH"
+       },
+       "details": "urllib3 doesn't treat the `Cookie` HTTP header special or provide any helpers for managing cookies over HTTP, that is the responsibility of the user. However, it is possible for a user to specify a `C",
+       "id": "GHSA-v845-jxx5-vc9f",
+       "modified": "2026-09-10T03:49:24.753610811Z",
+       "published": "2023-10-02T23:27:05Z",
+       "schema_version": "1.9.0",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:N",
+         "type": "CVSS_V3"
+        },
+        {
+         "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+         "type": "CVSS_V4"
+        }
+       ],
+       "summary": "`Cookie` HTTP header isn't stripped on cross-origin redirects"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "1.10.3"
+            },
+            {
+             "fixed": "2.8.0"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2026-97689",
+        "PYSEC-2026-4177"
+       ],
+       "database_specific": {
+        "cwe_ids": [
+         "CWE-770"
+        ],
+        "github_reviewed": true,
+        "github_reviewed_at": "2026-09-30T14:46:18Z",
+        "nvd_published_at": "2026-09-29T16:17:18Z",
+        "severity": "HIGH"
+       },
+       "details": "## Impact\n\nurllib3's [streaming API](https://urllib3.readthedocs.io/en/2.7.0/advanced-usage.html#streaming-and-i-o) is designed for efficiently handling large HTTP responses by reading the content in ",
+       "id": "GHSA-vxq7-64xx-v4gw",
+       "modified": "2026-10-01T17:55:57.514829071Z",
+       "published": "2026-09-30T14:46:18Z",
+       "schema_version": "1.9.0",
+       "severity": [
+        {
+         "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H",
+         "type": "CVSS_V4"
+        }
+       ],
+       "summary": "urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory"
+      },
+      {
+       "affected": [
+        {
+         "package": {
+          "ecosystem": "PyPI",
+          "name": "urllib3",
+          "purl": "pkg:pypi/urllib3"
+         },
+         "ranges": [
+          {
+           "events": [
+            {
+             "introduced": "0"
+            },
+            {
+             "fixed": "1.25.9"
+            }
+           ],
+           "type": "ECOSYSTEM"
+          }
+         ]
+        }
+       ],
+       "aliases": [
+        "CVE-2020-26137",
+        "PYSEC-2020-148"
+       ],
+       "database_specific": {
+        "cwe_ids": [
+         "CWE-74"
+        ],
+        "github_reviewed": true,
+        "github_reviewed_at": "2021-06-17T22:13:47Z",
+        "nvd_published_at": "2020-09-30T18:15:00Z",
+        "severity": "MODERATE"
+       },
+       "details": "urllib3 before 1.25.9 allows CRLF injection if the attacker controls the HTTP request method, as demonstrated by inserting CR and LF control characters in the first argument of `putrequest()`. NOTE: t",
+       "id": "GHSA-wqvq-5m8c-6g24",
+       "modified": "2024-11-18T22:47:07.792720Z",
+       "published": "2021-06-18T18:46:43Z",
+       "schema_version": "1.9.0",
+       "severity": [
+        {
+         "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+         "type": "CVSS_V3"
+        },
+        {
+         "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+         "type": "CVSS_V4"
+        }
+       ],
+       "summary": "CRLF injection in urllib3"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

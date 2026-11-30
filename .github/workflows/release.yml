@@ -1,0 +1,63 @@
+name: release
+
+# Builds the release files when a version tag is pushed (v1.2.0), or by hand with the version typed in.
+# In a repo with private instances the tarball comes from the public export; in the public repo it is the tree itself.
+# A private string stops the build in the first case.
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to build, like 1.2.0 (no release is published by a manual run)"
+        required: true
+
+# Nothing writes by default. Only the publish job below gets contents: write.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Build the tarball and its checksum
+        env:
+          VERSION_INPUT: ${{ github.event.inputs.version }}
+        run: |
+          version="${VERSION_INPUT:-${GITHUB_REF_NAME}}"
+          tools/build-release.sh "$version" release-files
+      - name: Check the checksum and unpack with install.sh, as a user would
+        run: |
+          cd release-files
+          sha256sum -c ./*.sha256
+          ../install.sh --tarball ./hermes-ops-*.tar.gz --dir "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
+        with:
+          name: release-files
+          path: release-files/
+          if-no-files-found: error
+
+  publish:
+    # Only for a pushed tag. The files are attached to a GitHub release of the repo that runs this workflow;
+    # if that repo is private, so is the release, and the owner uploads the files to the public repo by hand.
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
+        with:
+          name: release-files
+          path: release-files
+      - name: Attach the files to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" release-files/* --repo "$GITHUB_REPOSITORY" \
+            --title "$GITHUB_REF_NAME" --notes "Tarball and checksum. Verify with install.sh, which refuses a file whose checksum differs."

@@ -1,0 +1,2 @@
+# The drill instance names nobody: its values are made up. It is part of the template, so the
+# other instances' deny-lists are checked against it (test_no_private_strings.py).

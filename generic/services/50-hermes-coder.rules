@@ -1,0 +1,9 @@
+// Lets the gate start a job unit, and nothing else: no stop, restart, other unit or other user.
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" &&
+        subject.user == "coder-gate" &&
+        action.lookup("verb") == "start" &&
+        /^hermes-coder-job@t[0-9]{8}-[0-9a-f]{4}\.service$/.test(action.lookup("unit"))) {
+        return polkit.Result.YES;
+    }
+});

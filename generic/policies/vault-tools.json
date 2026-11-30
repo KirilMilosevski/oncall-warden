@@ -1,0 +1,9 @@
+{
+ "tools": {
+  "vault_search": {
+   "max_chars": 7000
+  }
+ },
+ "max_calls_per_day": 500,
+ "max_chars_per_day": 1500000
+}

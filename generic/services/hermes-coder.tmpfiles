@@ -1,0 +1,5 @@
+# Installed as /etc/tmpfiles.d/hermes-coder.conf. The daily systemd-tmpfiles-clean run removes job folders
+# untouched for 14 days. A job runs for at most 70 minutes, and the gate keeps each report in its own
+# state, so nothing it still needs is this old.
+e /srv/hermes-coder/jobs - - - 14d
+e /srv/hermes-coder/outbox - - - 14d

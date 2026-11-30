@@ -1,0 +1,12 @@
+[Unit]
+Description=Hermes posture scan: every night
+
+[Timer]
+# 04:30 UTC, before the security bot's daily job. The runner decides: Sundays check everything, other days the open doors.
+OnCalendar=*-*-* 04:30:00 UTC
+Persistent=true
+RandomizedDelaySec=10min
+Unit=hermes-posture-scan.service
+
+[Install]
+WantedBy=timers.target

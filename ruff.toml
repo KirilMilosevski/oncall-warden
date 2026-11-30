@@ -1,0 +1,8 @@
+# Lint only, no formatter. The rule set is named here so a ruff upgrade cannot widen it:
+# pyflakes (F: unused names, undefined names) and the E4/E7/E9 errors (imports, statements, syntax).
+target-version = "py312"
+
+[lint]
+select = ["E4", "E7", "E9", "F"]
+# Style only: one-line lambdas and the name `l` are used on purpose in short comprehensions.
+ignore = ["E731", "E741"]

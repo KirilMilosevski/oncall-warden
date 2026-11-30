@@ -1,0 +1,51 @@
+{
+ "version": "1.186.0",
+ "results": [
+  {
+   "check_id": "python-shell-true",
+   "path": "src/app.py",
+   "start": {
+    "line": 6,
+    "col": 12,
+    "offset": 137
+   },
+   "end": {
+    "line": 6,
+    "col": 44,
+    "offset": 169
+   },
+   "extra": {
+    "message": "subprocess call with shell=True runs its argument through a shell",
+    "metadata": {},
+    "severity": "ERROR",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "python-eval",
+   "path": "src/app.py",
+   "start": {
+    "line": 9,
+    "col": 12,
+    "offset": 193
+   },
+   "end": {
+    "line": 9,
+    "col": 19,
+    "offset": 200
+   },
+   "extra": {
+    "message": "eval() runs text as code",
+    "metadata": {},
+    "severity": "WARNING",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+# Rotates the AWS tools' call log. The tools open the file for every line, so a rename is safe.
+/var/log/hermes-aws-tools/calls.jsonl {
+    daily
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    su aws-collector aws-collector
+    create 0640 aws-collector aws-collector
+}

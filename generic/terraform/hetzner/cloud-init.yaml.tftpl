@@ -1,0 +1,14 @@
+#cloud-config
+# The same admin user and sudoers file as 01-hardening.md step 1. The scripts do everything else.
+users:
+  - name: opsadmin
+    shell: /bin/bash
+    groups: [sudo]
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ${public_key}
+write_files:
+  - path: /etc/sudoers.d/90-opsadmin
+    permissions: "0440"
+    content: |
+      opsadmin ALL=(ALL) NOPASSWD:ALL

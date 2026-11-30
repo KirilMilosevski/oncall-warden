@@ -1,0 +1,24 @@
+# Drop-in for a bot user's gateway unit: rootless Podman sandbox and a firewall check.
+# Render with envsubst '${HERMES_USER} ${HERMES_UID} ${HERMES_SUBUID_RANGE}' and install as
+# /etc/systemd/system/<unit>.d/bot-user.conf.
+[Unit]
+After=hermes-sandbox-firewall.service user@${HERMES_UID}.service
+Wants=user@${HERMES_UID}.service
+
+[Service]
+Environment=XDG_RUNTIME_DIR=/run/user/${HERMES_UID}
+# A full path: Hermes ignores a bare "podman" and falls back to Docker.
+Environment=HERMES_DOCKER_BINARY=/usr/bin/podman
+# Rootless Podman has no Docker service that refuses to start, so the unit refuses without the
+# user's firewall jumps, for its own ID and its /etc/subuid range.
+ExecStartPre=+/usr/sbin/iptables -w -C OUTPUT -m owner --uid-owner ${HERMES_UID} -j HERMES-BOT-USERS
+ExecStartPre=+/usr/sbin/iptables -w -C OUTPUT -m owner --uid-owner ${HERMES_SUBUID_RANGE} -j HERMES-BOT-USERS
+ExecStartPre=+/usr/sbin/ip6tables -w -C OUTPUT -m owner --uid-owner ${HERMES_UID} -j HERMES-BOT-USERS
+ExecStartPre=+/usr/sbin/ip6tables -w -C OUTPUT -m owner --uid-owner ${HERMES_SUBUID_RANGE} -j HERMES-BOT-USERS
+# Rootless Podman keeps one helper process per user, and containers get its view of the filesystem. Created from
+# inside this unit, it sees /sys/fs/cgroup read-only and no container starts; after a restart its /tmp is a deleted
+# folder and no container starts either. So each start replaces it from outside the unit's sandbox: "+" skips the
+# sandbox, and runuser drops to the bot user before Podman runs. "-" lets the gateway start if Podman fails.
+# "migrate" also stops the bot user's running containers; the next command starts one again.
+ExecStartPre=-+/usr/sbin/runuser -u ${HERMES_USER} -- /usr/bin/env PATH=/usr/sbin:/usr/bin:/sbin:/bin /usr/bin/podman system migrate
+ExecStartPre=-+/usr/sbin/runuser -u ${HERMES_USER} -- /usr/bin/env PATH=/usr/sbin:/usr/bin:/sbin:/bin /usr/bin/podman unshare /bin/true

@@ -1,0 +1,11 @@
+# Rotates the GitHub tools' call log. The tools open the file for every line, so a rename is safe.
+/var/log/hermes-github-tools/calls.jsonl {
+    daily
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    su github-collector github-collector
+    create 0640 github-collector github-collector
+}

@@ -1,0 +1,11 @@
+# CI's secret scan: gitleaks' default rules, minus the files that hold made-up secrets on purpose
+# (the mask and gate tests feed fake tokens through the masks to prove they are hidden).
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Fake secrets in tests"
+paths = [
+  '''generic/.*/test_[^/]*\.py$''',
+  '''generic/lib/mask_contract\.py$''',
+]

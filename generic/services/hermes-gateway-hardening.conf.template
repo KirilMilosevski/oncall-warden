@@ -1,0 +1,26 @@
+# Drop-in for a bot user's gateway unit: systemd sandboxing for the process that runs the models and holds the
+# Telegram tokens and the bots' Claude login. Render with envsubst '${HERMES_UID}' and install as
+# /etc/systemd/system/<gateway-unit>.service.d/hardening.conf (docs/setup/04-separate-users.md, step 11a).
+# Each line was tried on the server in a throwaway unit running a rootless Podman sandbox first.
+[Service]
+# The whole file system is read-only except the bot user's home, its runtime folder (Podman's run root),
+# Podman's image temp folder and the inboxes the sandboxes write to. Other users' homes are read-only too.
+# The tool servers the gateway starts (the vault search, the security bot's tools) append to their own audit logs
+# under /var/log/hermes-guard and /var/log/hermes-security, which exist only when those tools are installed.
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/bots /run/user/${HERMES_UID} /var/tmp /srv/hermes-notes/inbox -/var/log/hermes-guard -/var/log/hermes-security
+PrivateTmp=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+# Left out on purpose, each tested or read to break the rootless sandbox:
+# NoNewPrivileges and an empty CapabilityBoundingSet (setuid newuidmap must gain its capabilities),
+# ProtectHostname (crun's sethostname fails: "OCI permission denied"), PrivateDevices (pasta and slirp need
+# /dev/net/tun), RestrictNamespaces and PrivateUsers (rootless Podman makes user namespaces).

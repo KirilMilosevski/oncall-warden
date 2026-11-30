@@ -1,0 +1,11 @@
+# hermes-coder: lets bwrap make the user namespace that the coder's test sandbox needs (run_tests.sh).
+# Ubuntu 24.04 lets only programs whose profile says `userns` make one (kernel.apparmor_restrict_unprivileged_userns),
+# the way /etc/apparmor.d/podman does for podman. Otherwise unconfined, like that profile.
+abi <abi/4.0>,
+include <tunables/global>
+
+profile hermes-coder-bwrap /usr/bin/bwrap flags=(unconfined) {
+  userns,
+
+  include if exists <local/hermes-coder-bwrap>
+}

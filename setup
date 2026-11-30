@@ -1,0 +1,5 @@
+#!/bin/sh
+# The setup wizard: asks for the values, checks each credential with a read-only call, writes
+# instances/<name>/<name>.env and prints what is left to do by hand. See docs/setup/ORDER.md.
+cd "$(dirname "$0")" || exit 2
+exec python3 generic/setup/wizard.py "$@"
