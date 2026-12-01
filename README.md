@@ -199,7 +199,7 @@ These are the figures recorded in this repo. Check current prices before you rel
 | Server: Hetzner CX23 (2 vCPU, 4 GB, 40 GB) | about €6.49 a month with IPv4 | October 2026 ([setup 00](docs/setup/00-prerequisites.md)) |
 | Hetzner backups, switched on by the Terraform | 20% of the server price, about €1.30 a month | [setup 17](docs/setup/17-backups.md) |
 | AWS: SNS, two SQS queues, two alarms, an IAM user | not measured | CloudWatch charges for alarms beyond its free allowance. The tools' policy denies Cost Explorer, `GetMetricData` and Logs Insights, which bill per use |
-| Model: a Claude subscription (default) or the Anthropic API | your plan, or per token | The coding job needs a Claude login either way |
+| Model: a Claude subscription (default) or any subscription you have | your plan, or per token | The coding job needs a login either way |
 | A rebuild drill, when you run one | cents of server time, about 20 Actions minutes | [setup 19](docs/setup/19-rebuild-drill.md) |
 
 ## Current limits
